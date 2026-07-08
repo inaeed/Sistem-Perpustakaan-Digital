@@ -19,24 +19,19 @@ class BukuControllers extends Controller
      */
 public function index(Request $request)
 {
-    // 1. Ambil semua kategori untuk dropdown
-    $kategori = Kategori::all();
-
-    // 2. Mulai buat query buku
+   $kategori = Kategori::all();
     $query = Buku::with('kategori')->orderBy('id_buku', 'desc');
 
-    // --- FITUR PENCARIAN ---
+    // Pencarian Judul
     if ($request->filled('search')) {
         $query->where('judul', 'like', '%' . $request->search . '%');
     }
 
-    // --- FITUR FILTER KATEGORI ---
-    if ($request->filled('status')) { // Sesuaikan nama field 'status' dengan name di view user kamu
-        $query->where('id_kategori', $request->status);
+    // Filter Kategori (Gunakan 'id_kategori' sesuai name di form)
+    if ($request->filled('id_kategori')) {
+        $query->where('id_kategori', $request->id_kategori);
     }
 
-    // 3. Paginasi 15 data per halaman
-    // Jangan lupa ->withQueryString() agar filter tidak hilang saat pindah halaman
     $buku = $query->paginate(15)->withQueryString();
 
     return view('user.buku', compact('buku', 'kategori'));

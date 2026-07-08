@@ -66,12 +66,30 @@ class UserController extends Controller
     /**
      * Daftar User
      */
-    public function index()
-    {
-        $user = User::all();
+    public function index(Request $request)
+{
+    // Mulai query
+    $query = User::query();
 
-        return view('admin.user', compact('user'));
+    // 1. Filter Pencarian Nama atau Email
+    if ($request->filled('search')) {
+        $search = $request->search;
+        $query->where(function($q) use ($search) {
+            $q->where('nama', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%");
+        });
     }
+
+    // 2. Filter Role
+    if ($request->filled('role')) {
+        $query->where('role', $request->role);
+    }
+
+    // Ambil data (gunakan get atau paginate jika datanya banyak)
+    $user = $query->get();
+
+    return view('admin.user', compact('user'));
+}
 
     /**
      * Tambah User
@@ -151,28 +169,28 @@ class UserController extends Controller
     /**
      * Update Profil User Login
      */
-    public function updateProfil(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|max:255',
-            'email' => 'required|email',
-        ]);
+    // public function updateProfil(Request $request)
+    // {
+    //     $request->validate([
+    //         'name' => 'required|max:255',
+    //         'email' => 'required|email',
+    //     ]);
 
-        $user = auth()->user();
+    //     $user = auth()->user();
 
-        $user->name = $request->name;
-        $user->nim = $request->nim;
-        $user->address = $request->address;
-        $user->email = $request->email;
+    //     $user->name = $request->nama;
+    //     $user->nim = $request->nim;
+    //     $user->address = $request->address;
+    //     $user->email = $request->email;
 
-        if ($request->filled('password')) {
-            $user->password = Hash::make($request->password);
-        }
+    //     if ($request->filled('password')) {
+    //         $user->password = Hash::make($request->password);
+    //     }
 
-        $user->save();
+    //     $user->save();
 
-        return back()->with('success', 'Profil berhasil diperbarui');
-    }
+    //     return back()->with('success', 'Profil berhasil diperbarui');
+    // }
 
     /**
      * Hapus User

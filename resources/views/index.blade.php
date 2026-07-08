@@ -130,8 +130,21 @@
         </div>
       </div>
 
-      {{-- Right: decorative book cards --}}
       <div class="hidden lg:flex flex-col gap-4">
+        @foreach($heroBooks as $index => $hb)
+          <div
+            class="flex items-center gap-4 border rounded-xl p-4 shadow-sm bg-white {{ $index % 2 == 0 ? 'ms-10' : 'ms-0' }}">
+            <div class="w-2 h-14 rounded-full bg-sky-400 shrink-0"></div>
+            <div>
+              <p class="font-medium text-sm">{{ $hb->judul }}</p>
+              <p class="text-gray-400 text-xs mt-1">{{ $hb->penulis }}</p>
+            </div>
+            <span
+              class="ms-auto text-xs bg-sky-50 text-sky-600 border border-sky-200 px-2 py-1 rounded-md font-medium">Tersedia</span>
+          </div>
+        @endforeach
+      </div>
+      {{-- <div class="hidden lg:flex flex-col gap-4">
         <div
           class="flex items-center gap-4 bg-white border border-gray-200 rounded-xl p-4 ms-10 shadow-sm hover:shadow-md transition-shadow">
           <div class="w-2 h-14 rounded-full bg-sky-400 shrink-0"></div>
@@ -139,8 +152,7 @@
             <p class="text-gray-800 font-medium text-sm">Pemrograman Web Modern</p>
             <p class="text-gray-400 text-xs mt-1">Sandhika Galih · 2024</p>
           </div>
-          <span
-            class="ms-auto text-xs bg-sky-50 text-sky-600 border border-sky-200 px-2 py-1 rounded-md font-medium">Tersedia</span>
+
         </div>
         <div class="flex items-center gap-4 bg-sky-500 border border-sky-400 rounded-xl p-4 shadow-sm">
           <div class="w-2 h-14 rounded-full bg-white shrink-0"></div>
@@ -171,7 +183,7 @@
           <span
             class="ms-auto text-xs bg-sky-50 text-sky-600 border border-sky-200 px-2 py-1 rounded-md font-medium">Tersedia</span>
         </div>
-      </div>
+      </div> --}}
 
     </div>
   </section>
@@ -183,16 +195,16 @@
   <section class="border-y border-sky-100 bg-sky-50 py-12 px-4">
     <div class="max-w-screen-xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
       <div>
-        <p class="font-display text-4xl md:text-5xl font-bold text-sky-500">5.000+</p>
-        <p class="text-gray-500 text-sm mt-2 tracking-wide">Koleksi Buku</p>
+        <p class="text-4xl font-bold text-sky-500">{{ $totalBuku }}</p>
+        <p class="text-gray-500 text-sm mt-2">Koleksi Buku</p>
       </div>
       <div>
-        <p class="font-display text-4xl md:text-5xl font-bold text-sky-500">1.200+</p>
-        <p class="text-gray-500 text-sm mt-2 tracking-wide">Pengguna Aktif</p>
+        <p class="text-4xl font-bold text-sky-500">{{ $totalUser }}</p>
+        <p class="text-gray-500 text-sm mt-2">Anggota</p>
       </div>
       <div>
-        <p class="font-display text-4xl md:text-5xl font-bold text-sky-500">300+</p>
-        <p class="text-gray-500 text-sm mt-2 tracking-wide">Kategori</p>
+        <p class="text-4xl font-bold text-sky-500">{{ $totalKategori }}</p>
+        <p class="text-gray-500 text-sm mt-2">Kategori</p>
       </div>
       <div>
         <p class="font-display text-4xl md:text-5xl font-bold text-sky-500">24/7</p>
@@ -206,229 +218,109 @@
   ABOUT
   ============================== --}}
   <section id="about" class="py-20 px-4 max-w-screen-xl mx-auto">
-@foreach (($buku ?? []) as $data)
+    
 
-<div class="group">
-
-    <div class="
-        bg-white
-        rounded-3xl
-        overflow-hidden
-        border border-slate-200
-        hover:border-cyan-400
-        hover:shadow-xl
-        transition-all duration-300
-        hover:-translate-y-1">
-
-        {{-- Cover --}}
-        <div class="relative overflow-hidden">
-
-            <img
-                src="{{ asset('img/aaaa.jpeg') }}"
-                class="w-full h-72 object-cover
-                group-hover:scale-105
-                transition duration-500">
-
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent">
-            </div>
-
-            {{-- Status --}}
-            <div class="absolute top-3 right-3">
-
-                <span class="
-                    px-3 py-1
-                    rounded-full
-                    text-xs font-semibold
-                    bg-green-500 text-white">
-
-                    Tersedia
-
-                </span>
-
-            </div>
-
-        </div>
-
-        {{-- Info --}}
-        <div class="p-4">
-
-            <div class="mb-2">
-
-                <span class="
-                    inline-flex
-                    px-3 py-1
-                    rounded-full
-                    bg-cyan-50
-                    text-cyan-600
-                    text-xs
-                    font-semibold">
-
-                    {{ $data->kategori->nama_kategori ?? 'Kategori' }}
-
-                </span>
-
-            </div>
-
-            <h2 class="
-                font-bold
-                text-slate-800
-                text-sm
-                leading-5
-                h-10
-                overflow-hidden">
-
-                {{ $data->judul }}
-
-            </h2>
-
-            <p class="text-xs text-slate-500 mt-2">
-                Penulis : {{ $data->penulis ?? '-' }}
-            </p>
-
-            <p class="text-xs text-slate-500">
-                ISBN : {{ $data->isbn ?? '-' }}
-            </p>
-
-            <div class="flex items-center justify-between mt-4">
-
-                <div class="text-xs text-slate-400">
-                    ID #{{ $data->id_buku }}
-                </div>
-
-                <button
-                    data-modal-target="edit-buku-{{ $data->id_buku }}"
-                    data-modal-toggle="edit-buku-{{ $data->id_buku }}"
-                    class="
-                    px-4 py-2
-                    rounded-xl
-                    bg-gradient-to-r
-                    from-blue-500
-                    to-cyan-500
-                    text-white
-                    text-xs
-                    font-semibold
-                    hover:shadow-lg">
-
-                    Detail
-
-                </button>
-
-            </div>
-
-        </div>
-
+     <div class="text-center mb-14">
+      <span class="inline-block text-xs font-semibold tracking-widest uppercase text-sky-500 mb-4">Tentang Kami</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-6">Apa itu SiPerDig?</h2>
+      <p class="text-gray-500 leading-relaxed mb-4 font-light">
+        SiPerDig (Sistem Perpustakaan Digital) adalah platform pengelolaan perpustakaan berbasis web yang dikembangkan
+        khusus untuk Politeknik Negeri Batam.
+      </p>
+      <p class="text-gray-500 leading-relaxed mb-6 font-light">
+        Sistem ini memungkinkan mahasiswa untuk mencari, melihat status kesediaan buku dan melihat riwayat peminjaman
+        secara digital — tanpa harus antre atau datang langsung ke perpustakaan fisik.
+      </p>
+      <ul class="space-y-3 text-sm text-gray-700">
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          Terintegrasi dengan data mahasiswa
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          Melihat jatuh tempo pengembalian
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          Dashboard admin untuk monitoring seluruh aktivitas
+        </li>
+      </ul>
     </div>
 
-</div>
-
-@endforeach
-
-
-<div>
-        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-sky-500 mb-4">Tentang Kami</span>
-        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-6">Apa itu SiPerDig?</h2>
-        <p class="text-gray-500 leading-relaxed mb-4 font-light">
-          SiPerDig (Sistem Perpustakaan Digital) adalah platform pengelolaan perpustakaan berbasis web yang dikembangkan
-          khusus untuk Politeknik Negeri Batam.
-        </p>
-        <p class="text-gray-500 leading-relaxed mb-6 font-light">
-          Sistem ini memungkinkan mahasiswa untuk mencari, melihat status kesediaan buku dan melihat riwayat peminjaman
-          secara digital — tanpa harus antre atau datang langsung ke perpustakaan fisik.
-        </p>
-        <ul class="space-y-3 text-sm text-gray-700">
-          <li class="flex items-center gap-3">
-            <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-              <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-            </span>
-            Terintegrasi dengan data mahasiswa
-          </li>
-          <li class="flex items-center gap-3">
-            <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-              <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-            </span>
-            Melihat jatuh tempo pengembalian
-          </li>
-          <li class="flex items-center gap-3">
-            <span class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
-              <svg class="w-3 h-3 text-sky-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-            </span>
-            Dashboard admin untuk monitoring seluruh aktivitas
-          </li>
-        </ul>
-      </div>
-
-      <div class="space-y-4">
-        {{-- White card --}}
-        <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-          <div class="flex items-start gap-4">
-            <div class="p-3 bg-sky-50 rounded-lg shrink-0">
-              <svg class="w-6 h-6 text-sky-500" fill="none" stroke="currentColor" stroke-width="1.8"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-gray-900 font-semibold mb-1">Koleksi Lengkap</h3>
-              <p class="text-gray-500 text-sm leading-relaxed">Dari buku teks kuliah hingga semua tersedia dalam satu
-                platform yang mudah diakses.</p>
-            </div>
+    <div class="space-y-4">
+      {{-- White card --}}
+      <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-sky-50 rounded-lg shrink-0">
+            <svg class="w-6 h-6 text-sky-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
           </div>
-        </div>
-        <div class="p-6 bg-sky-500 rounded-xl shadow-sm">
-          <div class="flex items-start gap-4">
-            <div class="p-3 bg-white/20 rounded-lg shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 8.25h3m-3 3.75h3" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-white font-semibold mb-1">Peminjaman Digital</h3>
-              <p class="text-sky-100 text-sm leading-relaxed">Pinjam buku hanya dengan beberapa klik. Tidak perlu antre,
-                tidak perlu datang ke gedung perpustakaan.</p>
-            </div>
-          </div>
-        </div>
-        <div class="p-6 bg-gray-900 rounded-xl shadow-sm">
-          <div class="flex items-start gap-4">
-            <div class="p-3 bg-sky-500/20 rounded-lg shrink-0">
-              <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-white font-semibold mb-1">Aman & Terpercaya</h3>
-              <p class="text-gray-400 text-sm leading-relaxed">Data pengguna dilindungi dengan sistem autentikasi dan
-                enkripsi yang memenuhi standar keamanan modern.</p>
-            </div>
+          <div>
+            <h3 class="text-gray-900 font-semibold mb-1">Koleksi Lengkap</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Dari buku teks kuliah hingga semua tersedia dalam satu
+              platform yang mudah diakses.</p>
           </div>
         </div>
       </div>
+      <div class="p-6 bg-sky-500 rounded-xl shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-white/20 rounded-lg shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 8.25h3m-3 3.75h3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Peminjaman Digital</h3>
+            <p class="text-sky-100 text-sm leading-relaxed">Pinjam buku hanya dengan beberapa klik. Tidak perlu antre,
+              tidak perlu datang ke gedung perpustakaan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 bg-gray-900 rounded-xl shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-sky-500/20 rounded-lg shrink-0">
+            <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Aman & Terpercaya</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Data pengguna dilindungi dengan sistem autentikasi dan
+              enkripsi yang memenuhi standar keamanan modern.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     </div>
   </section>
 
-
-  <section id="features" class="py-20 px-4 bg-gray-50">
+  <section id="features" class="py-15 px-4 bg-gray-50">
     <div class="max-w-screen-xl mx-auto">
       <div class="text-center mb-14">
-        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-sky-500 mb-4">Fitur
-          Unggulan</span>
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-sky-500 mb-4">Fitur Unggulan</span>
         <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-4">Semua yang Kamu Butuhkan</h2>
         <p class="text-gray-500 max-w-xl mx-auto font-light">Dirancang untuk memudahkan pengelolaan perpustakaan dan
           pengalaman membaca civitas akademika.</p>
@@ -544,9 +436,7 @@
   </section>
 
 
-  {{-- ==============================
-  CTA BANNER
-  ============================== --}}
+
   <section class="py-16 px-4 bg-sky-500">
     <div class="max-w-2xl mx-auto text-center">
       <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Siap Menjelajahi Koleksi?</h2>
@@ -563,9 +453,7 @@
   </section>
 
 
-  {{-- ==============================
-  FOOTER
-  ============================== --}}
+
   <footer class="bg-gray-900 border-t border-gray-800">
     <div class="max-w-screen-xl mx-auto px-4 py-10">
       <div class="sm:flex sm:items-center sm:justify-between">

@@ -15,13 +15,25 @@
         </div>
        <div class="flex items-center gap-2">
     
-    <a href="{{ route('admin.peminjaman.export.excel') }}"
-        class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-green-500 text-white text-sm font-medium shadow-lg hover:bg-green-600 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M12 5v14M5 12h14"/>
-        </svg>
+        <a href="{{ route('admin.peminjaman.export.excel', request()->query()) }}"
+   class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-green-500 text-white text-sm font-medium shadow-lg hover:bg-green-600 transition">
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+    <rect x="10" y="3" width="12" height="18" fill="#217346" rx="1"/>
+    
+    <rect x="12" y="6" width="3" height="3" fill="#ffffff"/>
+    <rect x="17" y="6" width="4" height="3" fill="#ffffff"/>
+    <rect x="12" y="10" width="3" height="3" fill="#ffffff"/>
+    <rect x="17" y="10" width="4" height="3" fill="#ffffff"/>
+    <rect x="12" y="14" width="3" height="3" fill="#ffffff"/>
+    <rect x="17" y="14" width="4" height="3" fill="#ffffff"/>
+    
+    <rect x="2" y="5" width="11" height="14" fill="#107c41" rx="1"/>
+    
+    <path d="M 4.5 8 L 6.5 8 L 7.5 10.5 L 8.5 8 L 10.5 8 L 8.5 11.5 L 10.5 15 L 8.5 15 L 7.5 12.5 L 6.5 15 L 4.5 15 L 6.5 11.5 Z" fill="#ffffff"/>
+</svg>
         Export Excel
-    </a>
+</a>
+ 
 
 
     <button data-modal-target="crud-modal" data-modal-toggle="crud-modal"

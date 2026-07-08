@@ -23,7 +23,7 @@
         <div class="relative z-10">
             <p class="text-blue-200 text-sm font-medium mb-1 tracking-wide uppercase">Dashboard</p>
             <h1 class="text-2xl md:text-3xl font-bold mb-2">
-                Halo, {{ auth()->user()->name ?? 'Peter' }} 👋
+                Halo, {{ auth()->user()->nama ?? 'Anggota' }} 👋
             </h1>
             <p class="text-blue-100 text-sm md:text-base max-w-lg">
                 Selamat datang di Sistem Perpustakaan Digital.

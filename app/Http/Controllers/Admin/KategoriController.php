@@ -14,11 +14,21 @@ class KategoriController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $data = Kategori::all();
-        return view('admin.kategori', compact('data'));
+  public function index(Request $request)
+{
+    // 1. Mulai query dari model Kategori
+    $query = Kategori::query();
+
+    // 2. Jika ada kata kunci pencarian, jalankan filter
+    if ($request->filled('search')) {
+        $query->where('nama_kategori', 'like', '%' . $request->search . '%');
     }
+
+    // 3. Ambil datanya
+    $data = $query->get();
+
+    return view('admin.kategori', compact('data'));
+}
 
     /**
      * Show the form for creating a new resource.

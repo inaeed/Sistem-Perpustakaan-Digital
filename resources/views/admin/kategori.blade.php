@@ -92,72 +92,40 @@
 
     </div>
 
-    {{-- Filter --}}
-    <form method="GET"
-        action=""
-        class="bg-white border border-slate-200 rounded-2xl p-4 mb-6">
-
-        <div class="grid md:grid-cols-12 gap-3">
-
-            <div class="md:col-span-8">
-
-                <div class="relative">
-
-                    <svg
-                        class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        viewBox="0 0 24 24">
-
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-
-                    </svg>
-
-                    <input
-                        type="text"
-                        name="search"
-                        value="{{ request('search') }}"
-                        placeholder="Cari kategori..."
-                        class="
-                        w-full
-                        pl-11
-                        pr-4
-                        py-3
-                        rounded-xl
-                        border
-                        border-slate-200
-                        focus:ring-2
-                        focus:ring-blue-400
-                        focus:outline-none">
-
-                </div>
-
+   <form method="GET" 
+      action="{{ route('admin.kategori') }}" 
+      class="bg-white border border-slate-200 rounded-2xl p-4 mb-6">
+      
+    <div class="grid md:grid-cols-12 gap-3">
+        <div class="md:col-span-8">
+            <div class="relative">
+                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" 
+                       name="search" 
+                       value="{{ request('search') }}" 
+                       placeholder="Cari kategori..." 
+                       class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-400 focus:outline-none">
             </div>
-
-            <div class="md:col-span-2">
-
-                <button
-                    type="submit"
-                    class="
-                    w-full
-                    py-3
-                    rounded-xl
-                    bg-slate-800
-                    text-white
-                    hover:bg-slate-700
-                    transition">
-
-                    Filter
-
-                </button>
-
-            </div>
-
         </div>
 
-    </form>
+        <div class="md:col-span-2">
+            <button type="submit" 
+                    class="w-full py-3 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">
+                Filter
+            </button>
+        </div>
+        
+        <div class="md:col-span-2">
+            <a href="{{ route('admin.kategori') }}" 
+               class="block w-full py-3 text-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                Reset
+            </a>
+        </div>
+    </div>
+</form>
 
     {{-- Preview Card Kategori --}}
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">

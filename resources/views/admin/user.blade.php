@@ -18,7 +18,7 @@
                 </button>
             </div>
         </div>
-        <form method="GET" action="" class="w-full bg-white p-3 mb-4 md:p-4 rounded-lg border border-gray-200">
+        <form method="GET" action="" class="w-full bg-white p-3 mb-4 md:p-4 rounded-lg border border    -gray-200">
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3">
 
@@ -33,15 +33,15 @@
                         </svg>
 
                         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari..."
-                            class="w-full bg-transparent text-xs md:text-sm focus:outline-none">
+                           class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
                     </div>
                 </div>
                 <div class="md:col-span-2">
-                    <select name="status"
-                        class="w-full border border-gray-300 rounded-md px-2 py-1.5 md:px-3 md:py-2 text-xs md:text-sm focus:ring-1 md:focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                    <select name="role"
+                        class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:ring-2 focus:ring-blue-400">
                         <option value="">Semua Role</option>
-                        <option value="dipinjam" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                        <option value="dikembalikan" {{ request('role') == 'anggota' ? 'selected' : '' }}>Anggota
+                        <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+                        <option value="anggota" {{ request('role') == 'anggota' ? 'selected' : '' }}>Anggota
                         </option>
 
                     </select>

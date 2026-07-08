@@ -42,7 +42,7 @@
           <label style="display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:6px;">
             Nama Lengkap
           </label>
-         <input type="text" name="name" value="{{ auth()->user()?->nama ?? auth()->user()?->name ?? '' }}"
+         <input type="text" name="nama" value="{{ auth()->user()?->nama ?? auth()->user()?->nama ?? '' }}"
             style="
               width:100%;padding:10px 14px;
               border:1px solid #E5E7EB;border-radius:9px;
@@ -52,7 +52,7 @@
             "
             onfocus="this.style.borderColor='#2563EB';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.10)';this.style.background='white'"
             onblur="this.style.borderColor='#E5E7EB';this.style.boxShadow='none';this.style.background='#FAFAFA'"/>
-          @error('name')
+          @error('nama')
             <p style="font-size:12px;color:#DC2626;margin:5px 0 0;">{{ $message }}</p>
           @enderror
         </div>
@@ -62,7 +62,7 @@
           <label style="display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:6px;">
             NIM
           </label>
-          <input type="number" name="nim" value="{{ auth()->user()->nim ?? '3312511127' }}"
+          <input type="number" name="nim" value="{{ auth()->user()->nim ?? 'Tidak Ada Nim' }}"
             style="
               width:100%;padding:10px 14px;
               border:1px solid #E5E7EB;border-radius:9px;
@@ -71,7 +71,7 @@
               transition:border-color 0.15s,box-shadow 0.15s;
             "
             onfocus="this.style.borderColor='#2563EB';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.10)';this.style.background='white'"
-            onblur="this.style.borderColor='#E5E7EB';this.style.boxShadow='none';this.style.background='#FAFAFA'"/>
+            onblur="this.style.borderColor='#E5E7EB';this.style.boxShadow='none';this.style.background='#FAFAFA'"/ disabled readonly>
           @error('nim')
             <p style="font-size:12px;color:#DC2626;margin:5px 0 0;">{{ $message }}</p>
           @enderror

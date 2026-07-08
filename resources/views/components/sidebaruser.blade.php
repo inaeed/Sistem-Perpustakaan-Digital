@@ -238,14 +238,13 @@ shadow-lg shadow-blue-500/20"
 
             </a>
 
-            <a href="{{ route('landing') }}"
-                onclick="return confirm('Apakah yakin ingin logout?')"
-                class="mt-2 flex justify-center items-center py-2 rounded-xl
-                bg-red-500/10 text-red-400 hover:bg-red-500/20 transition">
-
-                Logout
-
-            </a>
+             <form method="POST" action="{{ route('logout') }}" class="w-full">
+                @csrf
+                <button type="submit" onclick="return confirm('Apakah yakin ingin logout?')"
+                    class="mt-2 flex w-full justify-center items-center py-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition">
+                    Logout
+                </button>
+            </form>
 
         </div>
 

@@ -114,34 +114,34 @@ class PeminjamanController extends Controller
     // =========================
     // RETURN BUKU
     // =========================
-    public function returnBuku($id)
-    {
-        $detail = DetailPeminjaman::findOrFail($id);
+    // public function returnBuku($id)
+    // {
+    //     $detail = DetailPeminjaman::findOrFail($id);
 
-        $today = Carbon::today();
-        $jatuhTempo = Carbon::parse($detail->peminjaman->tanggal_jatuh_tempo);
+    //     $today = Carbon::today();
+    //     $jatuhTempo = Carbon::parse($detail->peminjaman->tanggal_jatuh_tempo);
 
-        // 🔥 HITUNG DENDA
-        $denda = 0;
-        if ($today->gt($jatuhTempo)) {
-            $hari = $today->diffInDays($jatuhTempo);
-            $denda = $hari * 1000; // 1000/hari
-        }
+    //     // 🔥 HITUNG DENDA
+    //     $denda = 0;
+    //     if ($today->gt($jatuhTempo)) {
+    //         $hari = $today->diffInDays($jatuhTempo);
+    //         $denda = $hari * 1000; // 1000/hari
+    //     }
 
-        $detail->update([
-            'status' => 'dikembalikan',
-            'denda' => $denda
-        ]);
+    //     $detail->update([
+    //         'status' => 'dikembalikan',
+    //         'denda' => $denda
+    //     ]);
 
-        // 🔥 kembalikan stok
-        Buku::where('id_buku', $buku_id)
-            ->decrement('stok', $request->jumlah[$i]);
+    //     // kembalikan stok
+    //     Buku::where('id_buku', $buku_id)
+    //         ->decrement('stok', $request->jumlah[$i]);
 
-        // 🔥 update status peminjaman
-        $this->updateStatus($detail->peminjaman);
+    //     // update status peminjaman
+    //     $this->updateStatus($detail->peminjaman);
 
-        return back()->with('success', 'Buku dikembalikan');
-    }
+    //     return back()->with('success', 'Buku dikembalikan');
+    // }
 
 
     private function updateStatus($peminjaman)
@@ -294,40 +294,149 @@ class PeminjamanController extends Controller
             $peminjaman->save();
         }
     }
-public function exportExcel()
-{
-    $data = Peminjaman::with('user')->get();
+    public function exportExcel(Request $request)
+    {
+        $query = Peminjaman::with('user');
 
-    $filename = "laporan_peminjaman_" . now()->format('Ymd_His') . ".xls";
+        // Search
+        if ($request->filled('search')) {
+            $search = $request->search;
 
-    header("Content-Type: application/vnd.ms-excel");
-    header("Content-Disposition: attachment; filename=\"$filename\"");
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('user', function ($user) use ($search) {
+                    $user->where('nama', 'like', "%{$search}%");
+                });
+            });
+        }
 
-    echo "
-    <table border='1'>
-        <tr style='font-weight:bold; background:#D9EAF7;'>
-            <th>ID</th>
-            <th>Nama User</th>
-            <th>Tanggal Pinjam</th>
-            <th>Jatuh Tempo</th>
-            <th>Status</th>
-            <th>Denda</th>
-        </tr>";
+        // Filter tanggal awal
+        if ($request->filled('start_date')) {
+            $query->whereDate('tanggal_pinjam', '>=', $request->start_date);
+        }
 
-    foreach ($data as $row) {
+        // Filter tanggal akhir
+        if ($request->filled('end_date')) {
+            $query->whereDate('tanggal_pinjam', '<=', $request->end_date);
+        }
+
+        // Filter status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $data = $query->latest()->get();
+
+        $filename = "laporan_peminjaman_" . now()->format('Ymd_His') . ".xls";
+
+        header("Content-Type: application/vnd.ms-excel");
+        header("Content-Disposition: attachment; filename=\"$filename\"");
+
         echo "
-        <tr>
-            <td>{$row->id_peminjaman}</td>
-            <td>".($row->user->nama ?? '-')."</td>
-            <td>{$row->tanggal_pinjam}</td>
-            <td>{$row->tanggal_jatuh_tempo}</td>
-            <td>{$row->status}</td>
-            <td>{$row->denda}</td>
-        </tr>";
+<style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial, sans-serif;
     }
 
-    echo "</table>";
-    exit;
+    th {
+        background-color: #198754;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    td {
+        padding: 8px;
+        text-align: center;
+    }
+
+    .even {
+        background-color: #f2f2f2;
+    }
+
+    .late {
+        background-color: #ffcccc;
+        color: red;
+        font-weight: bold;
+    }
+
+    .returned {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        font-weight: bold;
+    }
+
+    .borrowed {
+        background-color: #fff3cd;
+        color: #664d03;
+        font-weight: bold;
+    }
+
+    .konfirmasi {
+     background-color: #FEED59;
+        color: black;
+        font-weight: bold;
+        }
+    .tolak {
+     background-color: red;
+        color: black;
+        font-weight: bold;
+        }
+</style>
+
+<h2 style='text-align:center;color:#198754'>
+    LAPORAN PEMINJAMAN BUKU
+</h2>
+
+<p>
+Tanggal Export : " . now()->format('d-m-Y H:i') . "
+</p>
+
+<table border='1'>
+<tr>
+    <th>No</th>
+    <th>Nama User</th>
+    <th>Tanggal Pinjam</th>
+    <th>Jatuh Tempo</th>
+    <th>Status</th>
+    <th>Denda</th>
+</tr>";
+
+        $no = 1;
+
+        foreach ($data as $row) {
+
+            $rowClass = ($no % 2 == 0) ? 'even' : '';
+
+            $statusClass = '';
+
+            if ($row->status == 'dikembalikan') {
+                $statusClass = 'returned';
+            } elseif ($row->status == 'dipinjam') {
+                $statusClass = 'borrowed';
+            } elseif ($row->status == 'terlambat') {
+                $statusClass = 'late';
+            } elseif ($row->status == 'menunggu_konfirmasi') {
+                $statusClass = 'konfirmasi';
+            } elseif ($row->status == 'ditolak') {
+                $statusClass = 'tolak';
+            }
+
+            echo "
+    <tr class='{$rowClass}'>
+        <td>{$no}</td>
+        <td>" . ($row->user->nama ?? '-') . "</td>
+        <td>{$row->tanggal_pinjam}</td>
+        <td>{$row->tanggal_jatuh_tempo}</td>
+        <td class='{$statusClass}'>{$row->status}</td>
+        <td>Rp " . number_format($row->denda, 0, ',', '.') . "</td>
+    </tr>";
+
+            $no++;
+        }
+        exit;
     }
 
     public function destroy($id)

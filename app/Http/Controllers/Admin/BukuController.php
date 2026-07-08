@@ -12,26 +12,19 @@ class BukuController extends Controller
 {
  public function index(Request $request)
 {
-    // 1. Ambil data kategori untuk dropdown
     $kategori = Kategori::all();
-
-    // 2. Hitung total absolut buku di DB untuk Kartu Metrik (agar angkanya tidak menyusut pas di-filter)
     $totalBuku = Buku::count();
 
-    // 3. Mulai merakit Query
-    $query = Buku::with('kategori')->orderBy('id_buku', 'desc');
+    $query = Buku::with('kategori')->orderBy('id_buku', 'DESC');
 
-    // --- FILTER 1: Pencarian Judul ---
     if ($request->filled('search')) {
         $query->where('judul', 'like', '%' . $request->search . '%');
     }
 
-    // --- FILTER 2: Berdasarkan Kategori ---
     if ($request->filled('id_kategori')) {
         $query->where('id_kategori', $request->id_kategori);
     }
 
-    // 4. Eksekusi Paginasi 15 data + Kunci parameter URL-nya!
     $buku = $query->paginate(15)->withQueryString();
 
     return view('admin.buku', compact('buku', 'kategori', 'totalBuku'));
