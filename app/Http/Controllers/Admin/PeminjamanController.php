@@ -20,7 +20,7 @@ class PeminjamanController extends Controller
     {
         Peminjaman::perbaruiDendaOtomatis();
 
-        $query = Peminjaman::with('user', 'detail.buku');
+        $query = Peminjaman::with('user', 'detail.buku')->orderBy('id_peminjaman', 'DESC');
 
         // Filter Pencarian (Search)
         if ($request->filled('search')) {

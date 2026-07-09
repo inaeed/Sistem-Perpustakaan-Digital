@@ -69,7 +69,7 @@ class UserController extends Controller
     public function index(Request $request)
 {
     // Mulai query
-    $query = User::query();
+    $query = User::query()->orderBy('id', 'DESC');
 
     // 1. Filter Pencarian Nama atau Email
     if ($request->filled('search')) {
@@ -86,7 +86,7 @@ class UserController extends Controller
     }
 
     // Ambil data (gunakan get atau paginate jika datanya banyak)
-    $user = $query->get();
+    $user = $query->paginate(15)->withQueryString();
 
     return view('admin.user', compact('user'));
 }

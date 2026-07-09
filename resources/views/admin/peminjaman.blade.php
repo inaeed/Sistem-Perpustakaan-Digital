@@ -270,7 +270,22 @@
                             <td class="py-3">
                                 <button data-modal-target="detail-pinjam-{{ $peminjaman->id_peminjaman }}"
                                     data-modal-toggle="detail-pinjam-{{ $peminjaman->id_peminjaman }}"
-                                    class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider bg-blue-500 text-white hover:cursor-pointer hover:bg-blue-600 hover:shadow-md transition-all">
+                                    class="
+                                        inline-flex
+                                        items-center
+                                        gap-2
+                                        px-3 py-1.5
+                                        rounded-full
+                                        bg-gradient-to-r
+                                        from-blue-500
+                                        to-cyan-500
+                                        text-white
+                                        text-xs
+                                        font-medium
+                                        cursor-pointer
+                                        hover:shadow-lg
+                                        hover:shadow-blue-300/30
+                                        transition">
                                     Detail
                                 </button>
                             </td>
@@ -291,7 +306,7 @@
 
     @foreach($data as $peminjaman)
         <x-modal id="detail-pinjam-{{ $peminjaman->id_peminjaman }}"
-            title="Detail Peminjaman #{{ $peminjaman->id_peminjaman }}">
+            title="Detail Peminjaman">
             <x-forms.form-peminjaman :peminjaman="$peminjaman" :users="$users" :bukus="$bukus" />
         </x-modal>
     @endforeach
@@ -440,7 +455,7 @@
 
    
 </script>
-<script>
+{{-- <script>
      public function exportExcel()
 {
     return response()->json([
@@ -449,5 +464,5 @@
     ]);
 }
 
-</script>
+</script> --}}
 @endsection

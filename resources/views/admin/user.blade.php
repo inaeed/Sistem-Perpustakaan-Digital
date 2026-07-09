@@ -85,7 +85,22 @@
                                 {{ $data->nim != '' ? $data->nim : 'Tidak Ada NIM'  }}
                             </td>
                             <td class="py-2.5"><span data-modal-target="detail-user-{{ $data->nim }}" data-modal-toggle="detail-user-{{ $data->nim }}"
-                                    class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-400 text-white hover:cursor-pointer">Details</span>
+                                    class="
+                                        inline-flex
+                                        items-center
+                                        gap-2
+                                        px-3 py-1.5
+                                        rounded-full
+                                        bg-gradient-to-r
+                                        from-blue-500
+                                        to-cyan-500
+                                        text-white
+                                        text-xs
+                                        font-medium
+                                        cursor-pointer
+                                        hover:shadow-lg
+                                        hover:shadow-blue-300/30
+                                        transition"">Details</span>
                             </td>
 
 

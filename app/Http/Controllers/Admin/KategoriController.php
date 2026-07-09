@@ -14,21 +14,21 @@ class KategoriController extends Controller
     /**
      * Display a listing of the resource.
      */
-  public function index(Request $request)
-{
-    // 1. Mulai query dari model Kategori
-    $query = Kategori::query();
+    public function index(Request $request)
+    {
+        // 1. Mulai query dari model Kategori
+        $query = Kategori::query()->orderBy('id_kategori', 'DESC');
 
-    // 2. Jika ada kata kunci pencarian, jalankan filter
-    if ($request->filled('search')) {
-        $query->where('nama_kategori', 'like', '%' . $request->search . '%');
+        // 2. Jika ada kata kunci pencarian, jalankan filter
+        if ($request->filled('search')) {
+            $query->where('nama_kategori', 'like', '%' . $request->search . '%');
+        }
+
+        // 3. Ambil datanya
+        $data = $query->paginate(15)->withQueryString();
+
+        return view('admin.kategori', compact('data'));
     }
-
-    // 3. Ambil datanya
-    $data = $query->get();
-
-    return view('admin.kategori', compact('data'));
-}
 
     /**
      * Show the form for creating a new resource.
@@ -84,7 +84,7 @@ class KategoriController extends Controller
         ];
 
         $kategori->update($data);
-        
+
         return redirect()->route('admin.kategori')
             ->with('success', 'Kategori berhasil diedit');
     }

@@ -89,6 +89,10 @@
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border {{ $itemBadge }}">
                             @if($peminjaman->status == 'menunggu_konfirmasi')
                     {{ str_replace('_', ' ', 'Menunggu Konfirmasi') }}
+                    
+                    @elseif($peminjaman->status == 'ditolak')
+                    {{ str_replace('_', ' ', 'DITOLAK') }}
+
                 @else
 
                             {{ str_replace('_', ' ', $item->status_item) }}

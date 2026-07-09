@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\StoreBukuRequest;
 use App\Http\Requests\UpdateBukuRequest;
 use App\Models\Buku;
@@ -17,25 +18,27 @@ class BukuControllers extends Controller
     /**
      * Display a listing of the resource.
      */
-public function index(Request $request)
-{
-   $kategori = Kategori::all();
-    $query = Buku::with('kategori')->orderBy('id_buku', 'desc');
+    public function index(Request $request)
+    {
+        $kategori = Kategori::all();
+        $query = Buku::with('kategori')->orderBy('id_buku', 'desc');
 
-    // Pencarian Judul
-    if ($request->filled('search')) {
-        $query->where('judul', 'like', '%' . $request->search . '%');
+        // Pencarian Judul
+        if ($request->filled('search')) {
+            $query->where('judul', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter Kategori (Gunakan 'id_kategori' sesuai name di form)
+        if ($request->filled('id_kategori')) {
+            $query->where('id_kategori', $request->id_kategori);
+        }
+        $pinjamanAktif = Peminjaman::where('user_id', Auth::id())
+            ->whereIn('status', ['dipinjam', 'menunggu_konfirmasi'])
+            ->count();
+        $buku = $query->paginate(18)->withQueryString();
+
+        return view('user.buku', compact('buku', 'kategori', 'pinjamanAktif'));
     }
-
-    // Filter Kategori (Gunakan 'id_kategori' sesuai name di form)
-    if ($request->filled('id_kategori')) {
-        $query->where('id_kategori', $request->id_kategori);
-    }
-
-    $buku = $query->paginate(15)->withQueryString();
-
-    return view('user.buku', compact('buku', 'kategori'));
-}
 
     /**
      * Show the form for creating a new resource.
@@ -43,7 +46,7 @@ public function index(Request $request)
     public function detail($id)
     {
         $data = Buku::findorFail($id);
-        return view ('user.detail', compact('data'));
+        return view('user.detail', compact('data'));
     }
 
     /**
@@ -85,20 +88,20 @@ public function index(Request $request)
     {
         //
     }
-  public function pinjam(Buku $buku)
+    public function pinjam(Buku $buku)
     {
         if ($buku->stok < 1) {
             return redirect()->back()->with('error', 'Maaf, stok buku ini sedang habis!');
         }
 
         DB::transaction(function () use ($buku) {
-            
+
             $peminjaman = Peminjaman::create([
                 'user_id'             => Auth::id(),
                 'tanggal_pinjam'      => now()->toDateString(),
-                'tanggal_jatuh_tempo' => now()->addDays(7)->toDateString(), 
+                'tanggal_jatuh_tempo' => now()->addDays(7)->toDateString(),
                 // STATUS DI BAWAH INI KITA GANTI:
-                'status'              => 'menunggu_konfirmasi' 
+                'status'              => 'menunggu_konfirmasi'
             ]);
 
             DetailPeminjaman::create([
@@ -110,7 +113,7 @@ public function index(Request $request)
             ]);
 
             // Stok tetap dikurangi 1 sebagai tanda "Di-booking"
-            $buku->decrement('stok'); 
+            $buku->decrement('stok');
         });
 
         return redirect()->back()->with('success', 'Pengajuan pinjam berhasil! Silakan tunggu konfirmasi Admin.');
